@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>니니닝!</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="니니닝! 시리즈 모음 — 닝췌기, 외관표 메이커, 페어틀 메이커, 메인트 메이커">
+<meta property="og:title" content="니니닝!">
+<meta property="og:description" content="로그, 외관, 서사, 메인트를 한 장의 이미지로 만드는 니니닝! 시리즈">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182f6'/%3E%3Cg fill='%23fff' transform='translate(6 5) scale(2.17)'%3E%3Cellipse cx='8.4' cy='7.2' rx='2.4' ry='5.6' transform='rotate(-12 8.4 7.2)'/%3E%3Cellipse cx='15.6' cy='7.2' rx='2.4' ry='5.6' transform='rotate(12 15.6 7.2)'/%3E%3Cellipse cx='12' cy='15.4' rx='7' ry='6.3'/%3E%3Ccircle cx='9.4' cy='14.8' r='1' fill='%233182f6'/%3E%3Ccircle cx='14.6' cy='14.8' r='1' fill='%233182f6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+/* Layout: 한 줄 머리말(왼쪽 로고 · 오른쪽 문의) → 2행 벤토 그리드(5:7 / 7:5) → 그리드 폭에 맞춘 안내 한 줄.
+   타일은 이름을 왼쪽 위에, 실제 결과물 이미지를 아래에서 올라오듯 배치. 모든 요소가 같은 좌우 기준선을 공유 */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fill: #eef0f3;
+  --hair: rgba(0, 23, 51, .07);
+  --text: #191f28;
+  --text-2: #4e5968;
+  --text-3: #8b95a1;
+  --accent: #3182f6;
+  --accent-soft: #e8f3ff;
+  --paper-ring: rgba(0, 23, 51, .06);
+  --paper-shadow: 0 2px 4px rgba(0, 23, 51, .05), 0 18px 40px rgba(0, 23, 51, .14);
+  --tile-shadow: 0 1px 2px rgba(0, 23, 51, .03);
+  --tile-lift: 0 2px 6px rgba(0, 23, 51, .05), 0 24px 48px rgba(0, 23, 51, .12);
+  --t-ning: #e4eefc;  --t-ning-2: #f2f6fd;
+  --t-look: #fbe9df;  --t-look-2: #fdf4ef;
+  --t-story: #ebe7fb; --t-story-2: #f5f3fd;
+  --t-main: #def2e9;  --t-main-2: #eff8f4;
+  --kakao: #fee500;
+  --kakao-ink: #191919;
+
+  --f-ui: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --r-tile: 28px;
+  --gap: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0b0d; --surface: #18181b; --fill: #232327; --hair: rgba(255, 255, 255, .08);
+    --text: #f2f4f6; --text-2: #b0b8c1; --text-3: #7e8691;
+    --accent: #4d94ff; --accent-soft: rgba(77, 148, 255, .14);
+    --paper-ring: rgba(255, 255, 255, .06);
+    --paper-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .5);
+    --tile-shadow: 0 0 0 1px rgba(255, 255, 255, .05);
+    --tile-lift: 0 0 0 1px rgba(255, 255, 255, .09), 0 24px 48px rgba(0, 0, 0, .5);
+    --t-ning: #16243a;  --t-ning-2: #121820;
+    --t-look: #33221b;  --t-look-2: #1d1715;
+    --t-story: #221e3d; --t-story-2: #17161f;
+    --t-main: #13302a;  --t-main-2: #121b18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0d; --surface: #18181b; --fill: #232327; --hair: rgba(255, 255, 255, .08);
+  --text: #f2f4f6; --text-2: #b0b8c1; --text-3: #7e8691;
+  --accent: #4d94ff; --accent-soft: rgba(77, 148, 255, .14);
+  --paper-ring: rgba(255, 255, 255, .06);
+  --paper-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .5);
+  --tile-shadow: 0 0 0 1px rgba(255, 255, 255, .05);
+  --tile-lift: 0 0 0 1px rgba(255, 255, 255, .09), 0 24px 48px rgba(0, 0, 0, .5);
+  --t-ning: #16243a;  --t-ning-2: #121820;
+  --t-look: #33221b;  --t-look-2: #1d1715;
+  --t-story: #221e3d; --t-story-2: #17161f;
+  --t-main: #13302a;  --t-main-2: #121b18;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-block: clamp(20px, 4vh, 44px) clamp(24px, 5vh, 56px);
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: clamp(20px, 3.2vh, 32px);
+}
+
+/* ---------- 머리말 ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.app-icon {
+  width: 44px; height: 44px; border-radius: 13px; flex: none;
+  background: var(--accent);
+  display: grid; place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 16px rgba(49, 130, 246, .32);
+}
+.app-icon svg { width: 31px; height: 31px; }
+.brand h1 {
+  margin: 0;
+  font-size: 26px; font-weight: 800;
+  letter-spacing: -0.045em; line-height: 1;
+}
+
+.contact {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 16px 0 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--tile-shadow), 0 0 0 1px var(--hair);
+  color: var(--text); text-decoration: none;
+  font-size: 14px; font-weight: 650; letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.contact:hover { transform: translateY(-1px); box-shadow: var(--tile-lift); }
+.contact:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.kakao {
+  width: 32px; height: 32px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--kakao); color: var(--kakao-ink);
+}
+.kakao svg { width: 19px; height: 19px; }
+.contact .short { display: none; }
+
+/* ---------- 벤토 그리드 ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: clamp(244px, 33vh, 320px);
+  gap: var(--gap);
+  list-style: none; margin: 0; padding: 0;
+}
+.bento > li:nth-child(1) { grid-column: span 5; }
+.bento > li:nth-child(2) { grid-column: span 7; }
+.bento > li:nth-child(3) { grid-column: span 7; }
+.bento > li:nth-child(4) { grid-column: span 5; }
+
+.tile {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--r-tile);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--tile-shadow);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.tile[data-k="ning"]  { background: linear-gradient(160deg, var(--t-ning) 0%, var(--t-ning-2) 100%); }
+.tile[data-k="look"]  { background: linear-gradient(160deg, var(--t-look) 0%, var(--t-look-2) 100%); }
+.tile[data-k="story"] { background: linear-gradient(160deg, var(--t-story) 0%, var(--t-story-2) 100%); }
+.tile[data-k="main"]  { background: linear-gradient(160deg, var(--t-main) 0%, var(--t-main-2) 100%); }
+.tile:hover { transform: translateY(-3px); box-shadow: var(--tile-lift); }
+.tile:has(.go:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.head {
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 26px 26px 0 28px;
+}
+.label { display: grid; gap: 3px; min-width: 0; }
+.eyebrow {
+  font-size: 13px; font-weight: 600; color: var(--text-3);
+  letter-spacing: -0.01em;
+}
+.tile h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.1vw, 24px); font-weight: 750;
+  letter-spacing: -0.04em; line-height: 1.2;
+}
+.go { color: inherit; text-decoration: none; outline: none; }
+.go::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+.arrow {
+  width: 34px; height: 34px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--surface); color: var(--text-2);
+  box-shadow: 0 1px 2px rgba(0, 23, 51, .06);
+  transition: background .3s var(--ease), color .3s var(--ease), transform .4s var(--ease);
+}
+.arrow svg { width: 14px; height: 14px; }
+.tile:hover .arrow { background: var(--accent); color: #fff; transform: rotate(-45deg); }
+
+/* 결과물: 타일 아래쪽에서 올라온 종이 한 장 */
+.paper {
+  position: absolute; z-index: 1;
+  left: 50%; top: 104px;
+  width: 84%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--paper-ring), var(--paper-shadow);
+  transition: transform .8s var(--ease);
+}
+.paper img { display: block; width: 100%; height: auto; }
+.tile:hover .paper { transform: translateX(-50%) translateY(-8px); }
+.tile[data-k="ning"] .paper { width: 78%; top: 112px; }
+
+/* ---------- 안내 ---------- */
+.notice {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--tile-shadow), 0 0 0 1px var(--hair);
+  color: var(--text-2);
+  font-size: 14px; line-height: 1.6; letter-spacing: -0.015em;
+}
+.notice b { color: var(--accent); font-weight: 700; }
+.notice-icon {
+  flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+}
+.notice-icon svg { width: 14px; height: 14px; display: block; }
+
+/* 처음 열릴 때 차례로 올라오는 움직임 (보이는 상태에서 시작) */
+@keyframes rise { from { translate: 0 12px; } to { translate: 0 0; } }
+.top, .bento > li, .notice { animation: rise .9s var(--ease) both; }
+.bento > li:nth-child(1) { animation-delay: .04s; }
+.bento > li:nth-child(2) { animation-delay: .08s; }
+.bento > li:nth-child(3) { animation-delay: .12s; }
+.bento > li:nth-child(4) { animation-delay: .16s; }
+.notice { animation-delay: .2s; }
+
+/* ---------- 태블릿 ---------- */
+@media (max-width: 860px) {
+  .bento > li:nth-child(n) { grid-column: span 6; }
+  .bento { grid-auto-rows: 280px; }
+}
+/* ---------- 폰: 2×2 그대로, 작게 ---------- */
+@media (max-width: 600px) {
+  :root { --gap: 10px; --r-tile: 22px; }
+  .page { gap: 18px; }
+  .brand h1 { font-size: 22px; }
+  .app-icon { width: 38px; height: 38px; border-radius: 11px; }
+  .app-icon svg { width: 27px; height: 27px; }
+  .contact { height: 38px; padding: 0 13px 0 4px; font-size: 13px; gap: 7px; }
+  .kakao { width: 30px; height: 30px; }
+  .contact .long { display: none; }
+  .contact .short { display: inline; }
+  .bento { grid-auto-rows: 200px; }
+  .head { padding: 16px 14px 0 16px; gap: 6px; }
+  .eyebrow { font-size: 11px; }
+  .tile h2 { font-size: 16px; }
+  .arrow { width: 26px; height: 26px; }
+  .arrow svg { width: 11px; height: 11px; }
+  .paper, .tile[data-k="ning"] .paper { top: 76px; width: 86%; border-radius: 6px; }
+  .notice { padding: 14px 16px; font-size: 13px; gap: 10px; }
+}
+@media (hover: none) {
+  .tile:hover, .contact:hover { transform: none; }
+  .tile:hover .paper { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="brand">
+      <div class="app-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#fff">
+          <ellipse cx="8.4" cy="7.2" rx="2.4" ry="5.6" transform="rotate(-12 8.4 7.2)"/>
+          <ellipse cx="15.6" cy="7.2" rx="2.4" ry="5.6" transform="rotate(12 15.6 7.2)"/>
+          <ellipse cx="12" cy="15.4" rx="7" ry="6.3"/>
+          <circle cx="9.4" cy="14.8" r="1" fill="#3182f6"/>
+          <circle cx="14.6" cy="14.8" r="1" fill="#3182f6"/>
+        </svg>
+      </div>
+      <h1>니니닝!</h1>
+    </div>
+    <a class="contact" href="https://open.kakao.com/me/ninining" target="_blank" rel="noopener" aria-label="오류 제보 · 사용 문의 (카카오톡 오픈채팅)">
+      <span class="kakao" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c-5.05 0-9.15 3.2-9.15 7.15 0 2.55 1.7 4.8 4.27 6.06-.19.7-.68 2.5-.78 2.89-.12.48.18.48.37.35.15-.1 2.42-1.64 3.4-2.31.62.09 1.25.14 1.89.14 5.05 0 9.15-3.2 9.15-7.13S17.05 3.5 12 3.5z"/></svg></span>
+      <span class="long">오류 제보 · 사용 문의</span><span class="short">문의하기</span>
+    </a>
+  </header>
+
+  <ul class="bento">
+    <li class="tile" data-k="ning">
+      <div class="head">
+        <div class="label">
+          <span class="eyebrow">발췌기 니니닝!</span>
+          <h2><a class="go" href="https://lynn1zl.github.io/ning/" target="_blank" rel="noopener">닝췌기</a></h2>
+        </div>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+      <div class="paper" aria-hidden="true"><img src="img/ning.webp" alt="" width="1400" height="931"></div>
+    </li>
+    <li class="tile" data-k="story">
+      <div class="head">
+        <div class="label">
+          <span class="eyebrow">서사 니니닝!</span>
+          <h2><a class="go" href="https://lynn1zl.github.io/story/" target="_blank" rel="noopener">페어틀 메이커</a></h2>
+        </div>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+      <div class="paper" aria-hidden="true"><img src="img/story.webp" alt="" width="1400" height="1452"></div>
+    </li>
+    <li class="tile" data-k="look">
+      <div class="head">
+        <div class="label">
+          <span class="eyebrow">외관표 니니닝!</span>
+          <h2><a class="go" href="https://lynn1zl.github.io/look/" target="_blank" rel="noopener">외관표 메이커</a></h2>
+        </div>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+      <div class="paper" aria-hidden="true"><img src="img/look.webp" alt="" width="1400" height="1126"></div>
+    </li>
+    <li class="tile" data-k="main">
+      <div class="head">
+        <div class="label">
+          <span class="eyebrow">메인트 니니닝!</span>
+          <h2><a class="go" href="https://lynn1zl.github.io/main/" target="_blank" rel="noopener">메인트 메이커</a></h2>
+        </div>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+      <div class="paper" aria-hidden="true"><img src="img/main.webp" alt="" width="1400" height="934"></div>
+    </li>
+  </ul>
+
+  <p class="notice">
+    <span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="7.1" y="6.8" width="1.8" height="5.2" rx=".9"/><circle cx="8" cy="4.6" r="1.05"/></svg></span>
+    <span><b>@lynn1zl</b> 2차 지인 공유 OK!<br>부끄러우니 탐라 외부 배포는 삼가 주시고, 지인 분들끼리만 봐주세요...! ㅠ_ㅠ</span>
+  </p>
+</main>
+</body>
+</html>
